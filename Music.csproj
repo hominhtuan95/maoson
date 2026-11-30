@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>Music</AssemblyName><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode></PropertyGroup>
+<ItemGroup><Content Include="header.png;forest_background.png" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup>
+  <EmbeddedResource Include="public.pem" LogicalName="Music.public.pem" />
+</ItemGroup>
+<Target Name="RequireLicensePublicKey" BeforeTargets="PrepareForBuild" Condition="!Exists('public.pem')">
+  <Error Text="Missing public.pem. Generate it with the administrator tool before building." />
+</Target>
+</Project>
